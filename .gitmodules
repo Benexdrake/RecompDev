@@ -24,3 +24,7 @@
 [submodule "zakuro"]
 	path = zakuro
 	url = https://github.com/fearkov/zakuro
+[submodule "alttp-recomp"]
+	path = alttp-recomp
+	url = https://github.com/Benexdrake/ALinkToThePast-Recomp.git
+	ignore = dirty
