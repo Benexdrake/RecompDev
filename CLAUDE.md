@@ -12,6 +12,9 @@ Jedes Projekt hat sein eigenes Framework als Submodul im Projektordner: PSX nutz
 | Legend of Dragoon (DE, 4 CDs) | `lod-recomp` | PSX | SCES-03045 | 16:9 im Kampf fertig |
 | Terranigma (DE, Rev 1) | `terranigma-recomp` | SNES | `Terranigma (Germany) (Rev 1).sfc`, HiROM, kein Coprozessor | gebaut, siehe SNES-Abschnitt |
 | Illusion of Time (DE, Rev 1) | `illusionoftime-recomp` | SNES | `Illusion of Time (Germany) (Rev 1).sfc`, HiROM, kein Coprozessor, CRC32 4bd8e60b | gebaut (Debug), Boot ungetestet |
+| A Link to the Past (DE) | `alttp-recomp` | SNES | `Legend of Zelda, The - A Link to the Past (Germany).sfc`, LoROM, kein Coprozessor, CRC32 6a6c2091 | gebaut (Debug), Intro+Titel laufen, 16:9 offen |
+| Dark Cloud (EU) | `darkcloud-recomp-nativ` | PS2 | `Dark Cloud.iso` in `C:\Discs\DarkCloud`, SCES-50295, ELF `SCES_502.95` | seit 2026-11-30 auf `ps2-native-recomp` (bootet, Grafik ungeprüft, Mods geplant: Widescreen, 60 fps) |
+| Majora's Mask 3D (EU) | `3dsrecomp` + `zakuro` | 3DS | `Legend of Zelda, The - Majora's Mask 3D (Europe) (En,Fr,De,Es,It) (Rev 1).3ds` in `C:\Roms`, Title-ID 0004000000125600 | läuft (Zakuro + recompilierte DLL) |
 
 Projekt-Memory (Status, Erkenntnisse): `docs/memory/` (Index `MEMORY.md`), neue Erkenntnisse dort ablegen.
 
@@ -54,7 +57,7 @@ python psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --
 
 ## Terranigma / SNES (`terranigma-recomp`)
 
-Framework: `snesrecomp/` (RetroPortingToolkit, Submodul), Launcher `recomp-ui/`. Doku im Framework: `snesrecomp/docs/GETTING_STARTED.md`, `GAME_PROJECT_SETUP.md`, `DEBUG_ROUTES.md`, `LUA_TCP.md`. ROM: `C:\Users\BeneX Drake\Desktop\Development\Terranigma (Germany) (Rev 1).sfc` (nicht im Repo, `rom.cfg` zeigt per absolutem Pfad darauf). Spiel-Glue: `src/game_rtl.c`. Analyse-Eingaben: `recomp/symbols.toml`, `recomp/bank*.cfg`. `src/gen/` ist generiert, nie von Hand editieren.
+Framework: `snesrecomp/` (RetroPortingToolkit, Submodul), Launcher `recomp-ui/`. Doku im Framework: `snesrecomp/docs/GETTING_STARTED.md`, `GAME_PROJECT_SETUP.md`, `DEBUG_ROUTES.md`, `LUA_TCP.md`. ROM: `C:\Roms\Terranigma (Germany) (Rev 1).sfc` (nicht im Repo, `rom.cfg` zeigt per absolutem Pfad darauf). Spiel-Glue: `src/game_rtl.c`. Analyse-Eingaben: `recomp/symbols.toml`, `recomp/bank*.cfg`. `src/gen/` ist generiert, nie von Hand editieren.
 
 **Toolchain (anders als PSX):** VS 18 mit C++-Workload, Rust (`cargo`), CMake, Git Bash. In neuen Terminals den PATH neu laden (winget ändert nur den Windows-PATH).
 
@@ -76,7 +79,33 @@ cmake --build build --config Release --parallel          # oder Debug / RelWithD
 
 ## Illusion of Time / SNES (`illusionoftime-recomp`)
 
-Angelegt 2026-11-26 mit `snesrecomp/tools/new_project/setup_project.ps1` (1 Spieler, kein Netplay/GitHub). Gleiche Toolchain und Build wie Terranigma. ROM: `C:\Users\BeneX Drake\Desktop\Development\Illusion of Time (Germany) (Rev 1).sfc` (per `rom.cfg`). Exe: `build\Debug\IllusionOfTimeSNESRecomp.exe`. PAL-Patch wie bei Terranigma: `patches/snesrecomp-pal.patch` (per `bash tools/apply_framework_patches.sh`, noch nicht in CMake eingebunden), `GameInitialize()` in `src/game_rtl.c` setzt `g_snes_ppu_report_pal`. Stand (2026-11-26): Boot bestaetigt (Intro, Titel, Menue, Schule, Feld laufen). **16:9 Grundgeruest:** Mod-Paket `illusionoftime.widescreen` (`mods/preloaded/packages/`, Plugin `src/illusionoftime_widescreen.c`, 398x224, Option `edge_policy` = clamp/mirror/repeat, Env `IOT_WS`), Aufruf in `GameDrawPpuFrame`, Breite in `main.c`. Feldszenen: Randspalten aus dem Spiel-Builder `$C2:B6A6` (offline per Snapshot, Details `docs/memory/illusionoftime-widescreen-status.md`) + Objekt-Cull-Hooks; sonst `clamp`. Patch `patches/snesrecomp-pal.patch` enthaelt auch den `cart_readHirom`-Assert-Fix. Debug-Build mit `-DSNESRECOMP_ENABLE_TRACE=ON`, Debug-Server Port 4377 (Start per ROM-Argument ueberspringt den Launcher).
+Angelegt 2026-11-26 mit `snesrecomp/tools/new_project/setup_project.ps1` (1 Spieler, kein Netplay/GitHub). Gleiche Toolchain und Build wie Terranigma. ROM: `C:\Roms\Illusion of Time (Germany) (Rev 1).sfc` (per `rom.cfg`). Exe: `build\Debug\IllusionOfTimeSNESRecomp.exe`. PAL-Patch wie bei Terranigma: `patches/snesrecomp-pal.patch` (per `bash tools/apply_framework_patches.sh`, noch nicht in CMake eingebunden), `GameInitialize()` in `src/game_rtl.c` setzt `g_snes_ppu_report_pal`. Stand (2026-11-26): Boot bestaetigt (Intro, Titel, Menue, Schule, Feld laufen). **16:9 Grundgeruest:** Mod-Paket `illusionoftime.widescreen` (`mods/preloaded/packages/`, Plugin `src/illusionoftime_widescreen.c`, 398x224, Option `edge_policy` = clamp/mirror/repeat, Env `IOT_WS`), Aufruf in `GameDrawPpuFrame`, Breite in `main.c`. Feldszenen: Randspalten aus dem Spiel-Builder `$C2:B6A6` (offline per Snapshot, Details `docs/memory/illusionoftime-widescreen-status.md`) + Objekt-Cull-Hooks; sonst `clamp`. Patch `patches/snesrecomp-pal.patch` enthaelt auch den `cart_readHirom`-Assert-Fix. Debug-Build mit `-DSNESRECOMP_ENABLE_TRACE=ON`, Debug-Server Port 4377 (Start per ROM-Argument ueberspringt den Launcher).
+
+---
+
+## A Link to the Past / SNES (`alttp-recomp`)
+
+Angelegt 2026-11-27, Toolchain und Build wie Terranigma. Framework auf 7b3461a0 gepinnt (neueres braucht zlib). Intro (Triforce-Thread) in `src/game_rtl.c` gelöst, Intro und Titel laufen, Details, Referenz-Repo mstan/ZeldaAlttPSNESRecomp und Plan: `docs/memory/alttp-recomp-setup.md`. Ziel: 16:9, Kamera/Seitenrand nicht über die Karte hinaus. 16:9-Grundgerüst steht (Paket `alttp.widescreen`, 398x224, clamp, getestet in Haus-Innenraum), `natural`-Ränder/Cull offen. UI-Layout (2026-11-27, Option `hud_layout`, `ALTTP_HUD=classic`): Magic + Herzen links, Zähler mittig, Item-Box rechts, Etagenanzeige K1 unter den Herzen, per lokalem Framework-Patch `PpuSetWidescreenHudLayout` (`patches/snesrecomp-pal.patch`), Details in `docs/memory/alttp-recomp-setup.md`.
+
+---
+
+## Dark Cloud / PS2 (`darkcloud-recomp-nativ`)
+
+Seit 2026-11-30 auf dem Framework **ps2-native-recomp** (`..\ps2-native-recomp`, eigener Fork Benexdrake/ps2-native-recomp = `origin`, Original exoteric33 = `upstream`, Arbeitsbranch `darkcloud`, lokaler Checkout, kein Submodul; Widescreen und 60 fps entstehen dort als Mod, Toolchain unter `tools/portable`). Das Projekt `darkcloud-recomp-nativ` ist dünn: `play.cmd` (Start), `rebuild.sh` (Runtime + ps2run neu bauen), `patches/` (lokale Runtime-Fixes), `mods/` (leer, geplant Widescreen per pnach und 60 fps), `README.md`. Spielordner mit Disc, generiertem Code und Logs: `ps2-native-recomp/games/Dark-Cloud` (gitignored), Build `ps2-native-recomp/build/native-Dark-Cloud/ps2run.exe`. Komplett neu: `bash scripts/port.sh Dark-Cloud "C:/Discs/DarkCloud/Dark Cloud.iso" --native-only` (ca. 1 Min). Logs: `games/Dark-Cloud/logs/`. Die Runtime liegt separat in `build/runtime-native-*`: erst dort `ninja ps2runtime`, dann in `build/native-Dark-Cloud` `ninja ps2run`.
+
+**Lokaler Runtime-Fix:** `runtime/src/iop/sif.cpp`, FILEIO-Open mit Pfad bei +8 (Dark Clouds `sceOpen`), Kopie `darkcloud-recomp/patches/fileio-open-path-at-8.patch`, im Checkout uncommittet. Ohne ihn endet das Spiel nach ~17 Frames. Stand: bootet, `DATA.HD2`/`TITLE.BIN` werden geöffnet; Titel, Dungeon und Grafik noch nicht geprüft.
+
+**Zweiter Runtime-Fix (2026-11-30):** Dungeon-Eintritt stürzte ab (`open cdrocdrom0:\DUN.BIN` -> -2, danach Sprung auf 0x0). Dark Cloud lässt bei +4 Stack-Müll ("cdro") vor dem Namen bei +8; `ee_open_name_at4()` in `sif.cpp` bevorzugt jetzt einen bekannten Gerätenamen. Patch `darkcloud-recomp-nativ/patches/fileio-open-name-known-device.patch`, im Checkout uncommittet. Test per `--load-state newest --press 17440:cross:5`: DUN.BIN öffnet (fd 3), Overlay wird übersetzt, kein Absturz.
+
+**Speed-Taste (2026-11-30):** F6 schaltet zwischen x1 und x4 (`PS2_SPEED=<2..16>` ändert den Faktor), Code in `ps2-native-recomp/host/window.cpp` (`g_speed`, `pace()`), im Checkout uncommittet. Nur `ninja ps2run` in `build/native-Dark-Cloud` nötig (`rebuild.sh` scheitert an zwei `runtime-native-*`-Ordnern).
+
+Altes PS2Recomp-Setup (ran-j, Ghidra, VU1-Grafikfehler) wurde am 2026-11-30 gelöscht (`darkcloud-ps2recomp`, Sackgasse); Details in `docs/memory/darkcloud-recomp-setup.md`.
+
+---
+
+## Nintendo 3DS / Majora's Mask 3D (`3dsrecomp`, `zakuro`)
+
+Beide sind Submodule (fearkov/3dsrecomp, fearkov/zakuro), kein eigener Projektordner. Zakuro ist der 3DS-Emulator, 3dsrecomp erzeugt daraus eine recompilierte DLL (statt JIT), Nicht-Erkanntes läuft im Interpreter. ROM: `C:\Roms\Legend of Zelda, The - Majora's Mask 3D (Europe) (En,Fr,De,Es,It) (Rev 1).3ds` (entschlüsselt, nicht im Repo). Start: `zakuro <rom>` (installiert in `~\.cargo\bin`). Die DLL liegt unter `%APPDATA%\3dsrecomp\0004000000125600.dll` (Build-Zwischenstand in `%LOCALAPPDATA%\3dsrecomp\`), neu bauen: `3dsrecomp build <rom>` (ca. 10 Min, braucht C-Compiler) oder in Zakuro \"Recompile\". Einstellungen: `%APPDATA%\zakuro\settings.toml` (Vulkan, 3x Auflösung). Die gebauten Checkouts mit `target/` liegen als Geschwister `..\zakuro` und `..\3dsrecomp` (gleiche Commits wie die Submodule hier, die Submodule selbst sind unbebaut). Offen: Widescreen/Mods, Overrides (`3dsrecomp build --overrides`, Doku `3dsrecomp/docs/overrides.md`).
 
 ---
 

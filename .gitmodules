@@ -18,3 +18,9 @@
 	path = terranigma-recomp
 	url = https://github.com/Benexdrake/Terranigma-Recomp.git
 	ignore = dirty
+[submodule "3dsrecomp"]
+	path = 3dsrecomp
+	url = https://github.com/fearkov/3dsrecomp
+[submodule "zakuro"]
+	path = zakuro
+	url = https://github.com/fearkov/zakuro
