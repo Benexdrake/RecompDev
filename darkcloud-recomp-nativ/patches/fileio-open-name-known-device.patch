@@ -1,0 +1,39 @@
+diff --git a/runtime/src/iop/sif.cpp b/runtime/src/iop/sif.cpp
+index 0e2c813..2b9c3ef 100644
+--- a/runtime/src/iop/sif.cpp
++++ b/runtime/src/iop/sif.cpp
+@@ -1296,6 +1296,23 @@ bool ee_device_path(std::uint32_t at) {
+ // Open and stat carry a name: the old layout has a device name at +4 and no device name where the newer one keeps its name. The calls with
+ // only numbers (close, read, write, lseek) are old when the packet is too short for the newer layout (or, for write, no longer than the
+ // old one's 28 bytes), the word at +0 can be a descriptor (the newer layout has the buffer's address there) and it is not that buffer.
++// Dark Cloud leaves stack garbage at +4 ("cdro") in front of its name at +8, which looks like a device name ("cdrocdrom0:"). A name at
++// +4 only counts when it starts with a known device, otherwise a known device at +8 wins.
++bool ee_known_device(std::uint32_t at) {
++    static const char *const names[] = {"cdrom", "rom", "host", "mc", "mass", "pfs", "hdd", "dvd"};
++    for (const char *n : names) {
++        std::size_t i = 0;
++        while (n[i] && g_ram[(at + i) & (kRamSize - 1)] == static_cast<unsigned char>(n[i])) ++i;
++        if (!n[i]) return true;
++    }
++    return false;
++}
++bool ee_open_name_at4(std::uint32_t args) {
++    if (ee_known_device(args + 4) && ee_device_path(args + 4)) return true;
++    if (ee_known_device(args + 8) && ee_device_path(args + 8)) return false;
++    return ee_device_path(args + 4);
++}
++
+ bool fileio_old_layout(std::uint32_t method, std::uint32_t args, std::uint32_t size) {
+     const std::uint32_t first = ee_read<std::uint32_t>(args);
+     const bool descriptor = first < 256 && !(g_fileio_result && first == g_fileio_result);
+@@ -1504,8 +1521,8 @@ void install_servers() {
+         std::int32_t result = 0;
+         switch (method) {
+         case 0:
+-            result = iop::io::open(text(ee_device_path(args + 4) ? 1 : 2), word(0));
+-            std::fprintf(stderr, "[fileio] open %s -> %d\n", text(ee_device_path(args + 4) ? 1 : 2).c_str(), result);
++            result = iop::io::open(text(ee_open_name_at4(args) ? 1 : 2), word(0));
++            std::fprintf(stderr, "[fileio] open %s -> %d\n", text(ee_open_name_at4(args) ? 1 : 2).c_str(), result);
+             break;
+         case 1: result = iop::io::close(static_cast<int>(word(0))); break;
+         case 2: {

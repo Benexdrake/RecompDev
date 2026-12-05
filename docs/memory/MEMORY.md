@@ -39,3 +39,7 @@
 - [Terranigma Widescreen](terranigma-widescreen-status.md) — Welt/Räume/Objekte 16:9 bestätigt (2026-11-26): Weltkarte aus WRAM per Provider, Cull-Hooks, BG3-Streifen offen
 - [Illusion of Time Widescreen](illusionoftime-widescreen-status.md) — 16:9 Grundgeruest laeuft (clamp), Welt/Culling offen
 - [Alundra Kamera-Begrenzung](alundra-kamera-begrenzung.md) — Feature camera_clamp, Hook 0x8002D1B8, Kamera stoppt am Kartenrand (2026-11-26), Build-Fallen
+- [ALttP-Recomp Setup](alttp-recomp-setup.md) — DE-ROM, Framework-Pin, Intro-Hänger $1F00 + Workaround, Referenz-Repo mstan, 16:9 `natural` (Ränder aus Kartengrenzen, Oberwelt ok; Raumwechsel-Pop-in gefixt (Seiten schwarz im Übergang + Einblenden); Sprite-Cull/Dungeon-Innenräume/Scrollen offen; UI-Layout `hud_layout`: Magic+Herzen links, Zähler mittig, Item-Box rechts, Etagenanzeige K1 unter Herzen, via Framework-Patch `PpuSetWidescreenHudLayout`); Dungeon-Minimap (Spielkarten-Daten aus ROM `$0A:F5F4..`, Etagenlabel, Schlüssel neben Ziffer; Test draussen/andere Dungeons offen)
+- [Dark Cloud PS2 Setup](darkcloud-recomp-setup.md) — Wechsel auf ps2-native-recomp (2026-11-30); darunter altes PS2Recomp-Archiv
+- [Dark Cloud PS2Recomp-Plan](darkcloud-ps2recomp-plan.md) — VU1/MPG-Fehler per Vergleich mit ps2-native-recomp beheben (Nutzerwunsch)
+- [Dark Cloud: VU1-Interpreter zu langsam](darkcloud-vu1-interpreter-langsam.md) — PS2Recomp 6 fps, native-recomp fluessig, Wechsel entschieden

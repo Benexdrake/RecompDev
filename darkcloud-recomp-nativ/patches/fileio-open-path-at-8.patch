@@ -1,0 +1,25 @@
+diff --git a/runtime/src/iop/sif.cpp b/runtime/src/iop/sif.cpp
+index a2857ea..0e2c813 100644
+--- a/runtime/src/iop/sif.cpp
++++ b/runtime/src/iop/sif.cpp
+@@ -1300,7 +1300,8 @@ bool fileio_old_layout(std::uint32_t method, std::uint32_t args, std::uint32_t s
+     const std::uint32_t first = ee_read<std::uint32_t>(args);
+     const bool descriptor = first < 256 && !(g_fileio_result && first == g_fileio_result);
+     switch (method) {
+-    case 0: return ee_device_path(args + 4) && !ee_device_path(args + 20);
++    // A third layout (Dark Cloud): the mode at +0, one more word at +4, the name at +8.
++    case 0: return (ee_device_path(args + 4) || ee_device_path(args + 8)) && !ee_device_path(args + 20);
+     case 12: return ee_device_path(args + 4) && !ee_device_path(args + 16);
+     case 1: return descriptor && size < 16;
+     case 2:
+@@ -1503,8 +1504,8 @@ void install_servers() {
+         std::int32_t result = 0;
+         switch (method) {
+         case 0:
+-            result = iop::io::open(text(1), word(0));
+-            std::fprintf(stderr, "[fileio] open %s -> %d\n", text(1).c_str(), result);
++            result = iop::io::open(text(ee_device_path(args + 4) ? 1 : 2), word(0));
++            std::fprintf(stderr, "[fileio] open %s -> %d\n", text(ee_device_path(args + 4) ? 1 : 2).c_str(), result);
+             break;
+         case 1: result = iop::io::close(static_cast<int>(word(0))); break;
+         case 2: {

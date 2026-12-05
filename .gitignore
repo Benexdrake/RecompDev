@@ -3,3 +3,28 @@
 /hudlog.txt
 *.log
 __pycache__/
+/ghidra/
+
+/darkcloud-ps2recomp/perf.out.log
+
+# ROMs, Discs, Dumps (urheberrechtlich geschuetzt, nie committen)
+*.sfc
+*.smc
+*.srm
+*.3ds
+*.cia
+*.iso
+*.chd
+*.cue
+*.bin
+*.nds
+*.z64
+
+# Build-Ausgaben und generierter Code
+build/
+build-*/
+target/
+cache/
+
+# Lokale Claude-Einstellungen
+.claude/settings.local.json
