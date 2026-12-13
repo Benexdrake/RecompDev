@@ -1,0 +1,39 @@
+# Alundra (US, SLUS-00553). Paths are relative to the psx2ps4recomp folder.
+project  = "../alundra-recomp"          # PC recomp, only read
+disc_dir = "C:/Discs/AlundraUS"
+cue      = "Alundra.cue"
+bin      = "game.bin"
+game_toml = "packaging/release/game.toml"   # inside the PC project
+game_c   = 'SLUS_005\.53_(dispatch|full_\d+)\.c$'   # files in <project>/generated
+exe      = "Alundra"                    # exe name of the PC build
+
+title      = "Alundra Recomp"
+title_id   = "RCDP00010"
+content_id = "IV0000-RCDP00010_00-ALUNDRARECOMP000"
+version    = "1.23"
+cover      = "cover.jpg"                 # home screen icon and background
+
+# VSync wait loops, audited: only a timeout counter and the vblank count.
+# Title program (SLUS) and game program (EASY_CD).
+idle_sites = ["0x800353D8", "0x800353E0", "0x80035424", "0x8008D0F0", "0x8008D13C"]
+
+# Mod features switched off in the console package. The soft map edge is never
+# visible: the camera limit stops at the edge.
+features_off = ["map_edge_fade"]
+
+# Code the game loads from disc, translated ahead of time (optional).
+aot_profile = "aot_overlays.json"
+
+# In-game menu (touch pad + L3). Labels: capitals, digits, / - : + only.
+[menu]
+cheats = [
+  { label = "CHEAT: UNENDLICH HP", package = "alundra.enhancement.widescreen", feature = "cheat_infinite_hp", plugin = "alundra.cheat_hp" },
+  { label = "CHEAT: UNENDLICH GILDER", package = "alundra.enhancement.widescreen", feature = "cheat_infinite_money", plugin = "alundra.cheat_money" },
+]
+mods = [
+  { label = "BREITBILD 16:9", package = "alundra.enhancement.widescreen", feature = "widescreen" },
+  { label = "HUD IN DEN ECKEN", package = "alundra.enhancement.widescreen", feature = "hud_corners" },
+  { label = "KAMERAGRENZE", package = "alundra.enhancement.widescreen", feature = "camera_clamp" },
+  { label = "HINTERGRUNDFARBE", package = "alundra.enhancement.widescreen", feature = "background_color" },
+  { label = "SCHWARZE BALKEN", package = "alundra.enhancement.widescreen", feature = "pillarbox" },
+]

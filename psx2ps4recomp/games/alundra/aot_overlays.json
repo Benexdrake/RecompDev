@@ -1,0 +1,41 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-00553",
+  "disc_hashes": {
+    "md5": "b1a1a01a890cc9f939dd7d14e833bd27"
+  },
+  "generic_exclude_files": [
+    {
+      "files": [
+        "CLOSING.EXE",
+        "DEBUG.EXE",
+        "END.EXE",
+        "EPIX.EXE",
+        "HARD_005.53",
+        "HARD_CD.EXE",
+        "INTRO.EXE",
+        "SUNNIX.EXE"
+      ],
+      "reason": "nur EASY_CD.EXE (Spiel) wird fuer den PS4-Versuch uebersetzt"
+    }
+  ],
+  "images": [
+    {
+      "method": "psx_exe",
+      "files": [
+        "EASY_CD.EXE"
+      ],
+      "allow_missing": true,
+      "excluded_ranges": [
+        {
+          "start": "0x8009af00",
+          "end": "0x800cc000",
+          "reason": "Datenbereich hinter der letzten Funktion",
+          "sha256": "97a374c986cf108b09f5e87f7f9e3399646123e0351ed19ef3508c4ef1f0dc3e"
+        }
+      ]
+    }
+  ],
+  "expected_records": 1,
+  "strict_bounds": true
+}

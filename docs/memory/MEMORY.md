@@ -43,3 +43,5 @@
 - [Dark Cloud PS2 Setup](darkcloud-recomp-setup.md) — Wechsel auf ps2-native-recomp (2026-11-30); darunter altes PS2Recomp-Archiv
 - [Dark Cloud PS2Recomp-Plan](darkcloud-ps2recomp-plan.md) — VU1/MPG-Fehler per Vergleich mit ps2-native-recomp beheben (Nutzerwunsch)
 - [Dark Cloud: VU1-Interpreter zu langsam](darkcloud-vu1-interpreter-langsam.md) — PS2Recomp 6 fps, native-recomp fluessig, Wechsel entschieden
+- [MM3D UI-Erkundung](mm3d-ui-erkundung.md) — Headless-Harness, Test-Cheat (Inventar-Adressen, 2.state), Draw-Erkenntnisse unterer Bildschirm
+- [PS4-Port](ps4-port.md) — `psx2ps4recomp/`: PS4-pkg aus PSX-Recomp-Projekten, Alundra läuft, nächstes BoF3; Anleitung psx2ps4recomp/README.md

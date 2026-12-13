@@ -206,3 +206,8 @@ SCES-03045 (CD 2-4: SCES-13045/23045/33045), Boot `SCES_030.45`, Ladeadresse 0x8
 - 16:9 im Kampf bestätigt (2026-11-20), Randpolygon-Pop-in behoben: `mods/lod_widescreen.c` (setzt nur 16:9) + Manifest + `[widescreen] gte_game_mode` + `[widescreen.cull] slti_sites` (39x `slti x,193`) / `slti_lower_sites` (40x `slti x,-192`) im Kampf-Overlay 0x800CC..0x800DE (per `overlay_xref.py` über Captures gefunden). LoD zeichnet mit Zentrums-Ursprung, 384 breit, daher ±192. Overlay-Sites brauchen keine Spiel-Regen.
 - Feldszenen: vorgerenderte scrollende Hintergrundstreifen (4-6 Kacheln à 128x256) bleiben 4:3 breit, schwarze Seitenränder bleiben (Nutzer wollte es so lassen). Stretch-Versuch (Kacheln per `gpu_ws_tag_background_prim` in einem List-Kick-Hook) füllte die Breite, erzeugte aber cyanfarbene CLUT-Artefakte; Referenzkopie `lod-recomp/analysis/lod_widescreen_backdrop_stretch.c.txt`.
 - Ungetestet: Weltkarte, Städte, Menüs, FMV.
+
+---
+
+## PS4 (`psx2ps4recomp/`)
+Baut aus einem PSX-Recomp-Projekt ein PS4-pkg, liest das PC-Projekt nur. Alundra läuft (pkg 1.23), als Nächstes BoF3. Anleitung für neue Spiele, Stand und Messwerte: `psx2ps4recomp/README.md`. Nutzerregel: nach jedem Durchlauf dort die Abschnitte "Games" und "History" nachtragen (auf Englisch). `ps4/`, `alundra-decomp/` und `docs/alundra-ps4-nativ/` sind abgelöst bzw. pausiert.
